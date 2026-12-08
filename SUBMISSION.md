@@ -1,7 +1,9 @@
 # SUBMISSION — Concordium Trusted Agents Hackathon (Encode Club)
 
-Status: **DRAFT — repo + evidence in progress; Encode project page NOT yet
-created (needs Encode login in the user browser — parent to do).**
+Status: **READY TO SUBMIT — repo public + badge verified live (`badge_valid:
+true`, token #1993, badge `JyP9XgRiwncYzZroZv4o1`). Remaining: record demo
+video (script in `VIDEO-SCRIPT.md`) + create project & submit on the Encode
+portal (needs Encode login in the user browser — parent to do).**
 Deadline: **9 Dec 2026 23:59 UTC / 10 Dec 06:59 WIB**.
 
 ## Project
