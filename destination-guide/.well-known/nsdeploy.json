@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "nusantara_destination_guide",
+        "destination_guide_assistant"
+      ],
+      "front_man": "destination_guide_assistant",
+      "network": "nusantara_destination_guide",
+      "url": "nusantara_destination_guide"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "nusantara_trip_planner",
+        "trip_planner_assistant"
+      ],
+      "front_man": "trip_planner_assistant",
+      "network": "nusantara_trip_planner",
+      "url": "nusantara_trip_planner"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

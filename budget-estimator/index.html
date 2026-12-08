@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Nusantara Budget Estimator: what an Indonesian trip costs per day — accommodation, food, local transport and activities — for eight destinations and three travel styles.">
+    <title>Nusantara Budget Estimator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Nusantara <span>Budget Estimator</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#estimate">Estimate a trip</a>
+        <a href="#partners">Partner sites</a>
+        <a href="#assistant">Ask the estimator</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Indonesia, priced per day</p>
+        <h1 id="welcome">What will your Indonesia trip cost?</h1>
+        <p id="about">Pick a destination, your days and a travel style — backpacker, midrange or comfort.
+          The estimator adds up accommodation, food, local transport and activities from its tables,
+          plus return flights from Jakarta, and shows the total in rupiah.</p>
+        <p id="demo-note" class="note">Demo site for the Cognizant Open Agentic Web Challenge. Figures are
+          planning estimates from this site's tables, not live quotes. Nothing is booked or charged.</p>
+      </section>
+
+      <section id="estimate" aria-labelledby="estimate-heading">
+        <h2 id="estimate-heading">Estimate a trip</h2>
+        <form id="estimate-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="estimate-destination">Destination</label>
+              <select id="estimate-destination" required>
+                <option value="">Choose…</option>
+                <option value="bali">Bali</option>
+                <option value="yogyakarta">Yogyakarta</option>
+                <option value="labuan-bajo">Labuan Bajo</option>
+                <option value="bromo">Mount Bromo</option>
+                <option value="raja-ampat">Raja Ampat</option>
+                <option value="bandung">Bandung</option>
+                <option value="lombok">Lombok</option>
+                <option value="danau-toba">Lake Toba</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="estimate-days">Days</label>
+              <input id="estimate-days" type="number" min="1" max="60" required>
+            </div>
+            <div class="field">
+              <label for="estimate-travelers">Travelers</label>
+              <input id="estimate-travelers" type="number" min="1" max="20" value="1" required>
+            </div>
+            <div class="field">
+              <label for="estimate-style">Style</label>
+              <select id="estimate-style">
+                <option value="backpacker">Backpacker</option>
+                <option value="midrange" selected>Midrange</option>
+                <option value="comfort">Comfort</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit">Estimate</button>
+        </form>
+        <pre id="estimate-result" class="estimate-box">No estimate yet. Fill the form or ask the assistant.</pre>
+        <noscript><p>Please turn on JavaScript to use the estimator, or ask the assistant below.</p></noscript>
+      </section>
+
+      <section id="partners" aria-labelledby="partners-heading">
+        <h2 id="partners-heading">Partner sites</h2>
+        <p>This estimator is one of three linked Nusantara Trip Agents sites. The
+          <a href="http://127.0.0.1:8080/">Nusantara Trip Planner</a> builds a day-by-day itinerary, and the
+          <a href="http://localhost:8081/">Nusantara Destination Guide</a> covers attractions, seasons and ideal stays.
+          The planner's assistant can ask this estimator directly, with your permission.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Nusantara Budget Estimator</h2>
+        <p>Give the assistant a destination, days, travelers and a style, and it will estimate the trip from this site's tables.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Nusantara Trip Agents — a demo for the Cognizant Open Agentic Web Challenge. Destination facts live on the Destination Guide; itineraries on the Trip Planner.</p>
+    </footer>
+  </body>
+</html>

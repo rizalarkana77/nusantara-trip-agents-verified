@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "nusantara_budget_estimator",
+        "budget_estimator_assistant"
+      ],
+      "front_man": "budget_estimator_assistant",
+      "network": "nusantara_budget_estimator",
+      "url": "nusantara_budget_estimator"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

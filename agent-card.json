@@ -1,0 +1,65 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Nusantara Trip Agents — Verified by Concordium",
+  "description": "Nusantara Trip Planner, an Indonesian trip-planning agent (destinations, budget, itinerary) whose accountable owner is proven by a Verified by Concordium badge. Every paid premium itinerary is settled over x402 on Concordium testnet and anchored in a hash-chained audit log.",
+  "url": "https://raw.githubusercontent.com/rizalarkana77/nusantara-trip-agents-verified/main/agent-card.json",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "Nusantara Trip Agents",
+    "url": "https://github.com/rizalarkana77/nusantara-trip-agents-verified"
+  },
+  "skills": [
+    {
+      "id": "plan_trip",
+      "name": "Plan an Indonesian trip",
+      "description": "Build a day-by-day Indonesian itinerary from destination, days, travelers and budget, delegating to the Destination Guide and Budget Estimator partner agents with visitor consent.",
+      "tags": ["travel", "itinerary", "indonesia"]
+    },
+    {
+      "id": "estimate_budget",
+      "name": "Estimate a trip budget",
+      "description": "Estimate transport, accommodation, food and activity costs in IDR for an Indonesian trip.",
+      "tags": ["travel", "budget", "idr"]
+    },
+    {
+      "id": "search_destinations",
+      "name": "Search Indonesian destinations",
+      "description": "Search Indonesian destinations by interest, season and ideal stay.",
+      "tags": ["travel", "destinations", "indonesia"]
+    }
+  ],
+  "capabilities": {
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry",
+        "required": false,
+        "params": {
+          "tokenAddress": "ccd:4221332d34e1694168c2a0c0b3fd0f27/cis-2:JyP9XgRiwncYzZroZv4o1",
+          "owner": {
+            "account": "ccd:4221332d34e1694168c2a0c0b3fd0f27:3JzVw78Fz7rkCeKFqChqjW3CXmUjQb4TYMRNY2dyjiigUa2CNy"
+          },
+          "contracts": {
+            "cis8004": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0",
+            "cis8": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12801.0"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry",
+            "verifyUrl": "https://agent-registry-mcp.concordium.com/v1/badge-check/JyP9XgRiwncYzZroZv4o1",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html"
+          }
+        }
+      }
+    ]
+  },
+  "registrations": [
+    {
+      "agentId": 1993,
+      "agentRegistry": "ccd:4221332d34e1694168c2a0c0b3fd0f27:12802.0"
+    }
+  ],
+  "defaultInputModes": ["text"],
+  "defaultOutputModes": ["text"]
+}

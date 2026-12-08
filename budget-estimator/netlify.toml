@@ -1,0 +1,5 @@
+# Nusantara Budget Estimator — static site, no build step.
+# CORS for the agent discovery files lives in _headers (Netlify serves it
+# automatically). Deploy with: netlify deploy --prod --dir .
+[build]
+  publish = "."

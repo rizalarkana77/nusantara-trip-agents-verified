@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "nusantara_trip_planner"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

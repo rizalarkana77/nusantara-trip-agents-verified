@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Nusantara Trip Planner: build an Indonesian itinerary from destinations, days, travelers and budget. The assistant asks the Destination Guide and Budget Estimator partner sites, with your permission.">
+    <title>Nusantara Trip Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Nusantara <span>Trip Planner</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#plan">Plan a trip</a>
+        <a href="#saved">Saved itineraries</a>
+        <a href="#partners">Partner sites</a>
+        <a href="#assistant">Ask the planner</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Indonesia, one itinerary at a time</p>
+        <h1 id="welcome">Plan your Indonesia trip.</h1>
+        <p id="about">Pick destinations, days, travelers, a trip style and a budget. The planner checks the
+          pace — at most 2 destinations per 3 days, and at least 4 days when Raja Ampat or Labuan Bajo is
+          included — and saves the itinerary with its own code. Destination facts come from the
+          Destination Guide and costs from the Budget Estimator; the assistant below can ask both for you.</p>
+        <p id="demo-note" class="note">Demo site for the Cognizant Open Agentic Web Challenge. Saved itineraries
+          are kept in this page until you refresh it. Nothing is booked or charged.</p>
+        <p id="verified-note" class="note">🛡️ <strong>Verified by Concordium</strong> — this agent is registered in the
+          Concordium Agent Registry (CIS-8004, testnet &lt;12802,0&gt;). Badge
+          <code id="agent-badge">registering…</code> — verify it live at the
+          <a href="https://agent-registry-mcp.concordium.com/v1/badge-check/">registry badge check</a>,
+          or read the <a href="../agent-card.json">Agent Card</a>. Premium itineraries are paid
+          over x402 (0.1 testnet CCD, gas sponsored) and every paid plan is anchored in a
+          hash-chained audit log on Concordium testnet.</p>
+      </section>
+
+      <section id="plan" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">Plan a trip</h2>
+        <form id="plan-form" novalidate>
+          <fieldset>
+            <legend>Destinations</legend>
+            <label><input type="checkbox" data-destination-checkbox="bali"> Bali</label>
+            <label><input type="checkbox" data-destination-checkbox="yogyakarta"> Yogyakarta</label>
+            <label><input type="checkbox" data-destination-checkbox="labuan-bajo"> Labuan Bajo</label>
+            <label><input type="checkbox" data-destination-checkbox="bromo"> Mount Bromo</label>
+            <label><input type="checkbox" data-destination-checkbox="raja-ampat"> Raja Ampat</label>
+            <label><input type="checkbox" data-destination-checkbox="bandung"> Bandung</label>
+            <label><input type="checkbox" data-destination-checkbox="lombok"> Lombok</label>
+            <label><input type="checkbox" data-destination-checkbox="danau-toba"> Lake Toba</label>
+          </fieldset>
+          <div class="field-row">
+            <div class="field">
+              <label for="plan-days">Days</label>
+              <input id="plan-days" type="number" min="1" max="60" required>
+            </div>
+            <div class="field">
+              <label for="plan-travelers">Travelers</label>
+              <input id="plan-travelers" type="number" min="1" max="20" value="1" required>
+            </div>
+            <div class="field">
+              <label for="plan-style">Trip style</label>
+              <select id="plan-style">
+                <option value="honeymoon">Honeymoon</option>
+                <option value="family" selected>Family</option>
+                <option value="backpacker">Backpacker</option>
+                <option value="photography">Photography</option>
+                <option value="culinary">Culinary</option>
+                <option value="adventure">Adventure</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="plan-budget">Budget (IDR, optional)</label>
+              <input id="plan-budget" type="number" min="0" step="100000">
+            </div>
+          </div>
+          <button type="submit">Put in form</button>
+          <button type="button" id="plan-check">Check itinerary</button>
+          <button type="button" id="plan-save">Save itinerary</button>
+        </form>
+        <p id="itinerary-summary">No itinerary in the form yet. Pick destinations or ask the assistant.</p>
+        <p id="plan-check-result" role="status"></p>
+        <noscript><p>Please turn on JavaScript to plan a trip, or ask the assistant below.</p></noscript>
+      </section>
+
+      <section id="saved" aria-labelledby="saved-heading">
+        <h2 id="saved-heading">Saved itineraries</h2>
+        <pre id="saved-itineraries" class="estimate-box">No saved itineraries yet.</pre>
+      </section>
+
+      <section id="partners" aria-labelledby="partners-heading">
+        <h2 id="partners-heading">Partner sites</h2>
+        <p>This planner is one of three linked Nusantara Trip Agents sites. The
+          <a href="http://localhost:8081/">Nusantara Destination Guide</a> covers attractions, seasons and
+          ideal stays, and the <a href="http://[::1]:8083/">Nusantara Budget Estimator</a> estimates trip costs.
+          The assistant below can ask both, after you agree on a consent card.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Nusantara Trip Planner</h2>
+        <p>Tell the assistant your interests or destinations, days, travelers and budget. It asks the Destination Guide and Budget Estimator for facts and costs, then builds and can save your itinerary here.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Nusantara Trip Agents — a demo for the Cognizant Open Agentic Web Challenge. Destination facts live on the Destination Guide; costs on the Budget Estimator.</p>
+    </footer>
+  </body>
+</html>

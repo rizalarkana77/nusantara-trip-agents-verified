@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Nusantara Destination Guide: eight Indonesian destinations with attractions, best seasons and ideal stays. Ask the assistant which fit your interests and days.">
+    <title>Nusantara Destination Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Nusantara <span>Destination Guide</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#destinations">Destinations</a>
+        <a href="#partners">Partner sites</a>
+        <a href="#assistant">Ask the guide</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Indonesia, destination by destination</p>
+        <h1 id="welcome">Where in Indonesia should you go?</h1>
+        <p id="about">Eight destinations, from Bali's temples to Raja Ampat's reefs. Each entry lists its
+          attractions, its best season and how long a first visit needs. Filter by what you love —
+          beaches, volcanoes, culture, diving — or ask the assistant below.</p>
+        <p id="demo-note" class="note">Demo site for the Cognizant Open Agentic Web Challenge. The assistant
+          runs in your browser on your own AI provider key.</p>
+      </section>
+
+      <section id="destinations" aria-labelledby="destinations-heading">
+        <h2 id="destinations-heading">Destinations</h2>
+        <p id="filter-note">Showing: all destinations</p>
+        <div class="filter-row" role="group" aria-label="Filter by interest">
+          <button type="button" data-interest="">All</button>
+          <button type="button" data-interest="beach">Beach</button>
+          <button type="button" data-interest="mountain">Mountain</button>
+          <button type="button" data-interest="culture">Culture</button>
+          <button type="button" data-interest="diving">Diving</button>
+          <button type="button" data-interest="city">City</button>
+          <button type="button" data-interest="culinary">Culinary</button>
+          <button type="button" data-interest="nature">Nature</button>
+          <button type="button" data-interest="lake">Lake</button>
+        </div>
+        <pre id="destination-list" class="destination-list"></pre>
+        <div class="filter-row" role="group" aria-label="Open a destination">
+          <button type="button" data-destination="bali">Bali</button>
+          <button type="button" data-destination="yogyakarta">Yogyakarta</button>
+          <button type="button" data-destination="labuan-bajo">Labuan Bajo</button>
+          <button type="button" data-destination="bromo">Mount Bromo</button>
+          <button type="button" data-destination="raja-ampat">Raja Ampat</button>
+          <button type="button" data-destination="bandung">Bandung</button>
+          <button type="button" data-destination="lombok">Lombok</button>
+          <button type="button" data-destination="danau-toba">Lake Toba</button>
+        </div>
+        <p id="destination-detail">Pick a destination to see its attractions, best season and ideal stay.</p>
+        <noscript><p>Please turn on JavaScript to browse the guide, or ask the assistant below.</p></noscript>
+      </section>
+
+      <section id="partners" aria-labelledby="partners-heading">
+        <h2 id="partners-heading">Partner sites</h2>
+        <p>This guide is one of three linked Nusantara Trip Agents sites. The
+          <a href="http://127.0.0.1:8080/">Nusantara Trip Planner</a> builds a day-by-day itinerary, and the
+          <a href="http://[::1]:8083/">Nusantara Budget Estimator</a> estimates what a trip costs.
+          The planner's assistant can ask this guide directly, with your permission.</p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Nusantara Destination Guide</h2>
+        <p>Tell the assistant your interests or how many days you have, and it will search this guide for destinations that fit.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p>Nusantara Trip Agents — a demo for the Cognizant Open Agentic Web Challenge. Prices live on the Budget Estimator; itineraries on the Trip Planner.</p>
+    </footer>
+  </body>
+</html>
